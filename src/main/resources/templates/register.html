@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{layout :: head('Đăng ký')}"></th:block>
+</head>
+<body class="bg-light">
+<nav th:replace="~{layout :: navbar}"></nav>
+
+<div class="container d-flex justify-content-center py-4">
+    <div class="card shadow p-4" style="width:100%;max-width:420px">
+        <h4 class="text-center mb-4 fw-bold"><i class="bi bi-person-plus text-success"></i> Đăng ký tài khoản</h4>
+        <form method="post" action="/register">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Username</label>
+                <input type="text" name="username" class="form-control" placeholder="Nhập username" required autofocus>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Password</label>
+                <input type="password" name="password" class="form-control" placeholder="Nhập mật khẩu" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Email</label>
+                <input type="email" name="email" class="form-control" placeholder="Nhập email" required>
+            </div>
+            <button class="btn btn-success w-100" type="submit">
+                <i class="bi bi-person-check"></i> Đăng ký
+            </button>
+        </form>
+        <p class="text-center mt-3 mb-0 small">
+            Đã có tài khoản? <a href="/login" class="fw-semibold">Đăng nhập</a>
+        </p>
+    </div>
+</div>
+
+<th:block th:replace="~{layout :: scripts}"></th:block>
+</body>
+</html>
